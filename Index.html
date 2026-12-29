@@ -1,1 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
 
+  <title>Coveted Digital — Marketing & Creative Studio</title>
+  <meta
+    name="description"
+    content="Coveted Digital is an independent marketing and creative studio helping businesses build their presence, connect with their audience, and grow."
+  >
+
+  <style>
+    :root {
+      --paper: #f7f7f5;
+      --ink: #171816;
+      --muted: #777873;
+      --line: #deded9;
+      --accent: #a2a398;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 247, 245, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+    }
+
+    .logo span {
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: #555650;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links .nav-contact {
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 130px 0 120px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      max-width: 950px;
+      font-size: clamp(52px, 8.5vw, 112px);
+      line-height: 0.98;
+      letter-spacing: -0.085em;
+      font-weight: 500;
+    }
+
+    .hero h1 em {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-top: 70px;
+    }
+
+    .hero-description {
+      max-width: 410px;
+      color: #666761;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .text-link span {
+      transition: transform 0.2s ease;
+    }
+
+    .text-link:hover span {
+      transform: translate(3px, -3px);
+    }
+
+    /* Intro */
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      padding: 115px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro h2 {
+      max-width: 650px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.055em;
+      font-weight: 400;
+    }
+
+    .intro-copy {
+      max-width: 470px;
+      color: #666761;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .intro-copy p + p {
+      margin-top: 18px;
+    }
+
+    /* Services */
+
+    .services {
+      padding: 110px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+      margin-top: 14px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+    }
+
+    .section-note {
+      max-width: 260px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .service-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 70px 1fr 1.1fr 24px;
+      gap: 24px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .service-number {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .service h3 {
+      font-size: 21px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .service p {
+      max-width: 390px;
+      color: #73746e;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .service-arrow {
+      font-size: 18px;
+      text-align: right;
+    }
+
+    /* Approach */
+
+    .approach {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding: 115px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .approach h2 {
+      max-width: 520px;
+      margin-top: 18px;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -0.07em;
+      font-weight: 400;
+    }
+
+    .approach-copy {
+      align-self: end;
+      max-width: 470px;
+      color: #666761;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .approach-copy p + p {
+      margin-top: 18px;
+    }
+
+    /* Contact */
+
+    .contact {
+      padding: 120px 0 130px;
+    }
+
+    .contact h2 {
+      max-width: 850px;
+      margin: 25px 0 35px;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 0.98;
+      letter-spacing: -0.085em;
+      font-weight: 400;
+    }
+
+    .contact-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+    }
+
+    .contact-bottom p {
+      max-width: 360px;
+      color: #73746e;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-brand {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 40px, var(--max-width));
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 24px 20px 30px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 95px 0 80px;
+      }
+
+      .hero h1 {
+        font-size: clamp(50px, 14vw, 82px);
+      }
+
+      .hero-bottom {
+        margin-top: 48px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .intro,
+      .approach {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 80px 0;
+      }
+
+      .services {
+        padding: 80px 0;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 38px;
+      }
+
+      .service {
+        grid-template-columns: 34px 1fr 20px;
+        gap: 12px;
+      }
+
+      .service h3 {
+        font-size: 18px;
+      }
+
+      .service p {
+        grid-column: 2 / 3;
+        margin-top: 2px;
+      }
+
+      .service-arrow {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .contact {
+        padding: 85px 0 90px;
+      }
+
+      .contact-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Coveted Digital home">
+        COVETED<span> DIGITAL</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a class="nav-contact" href="#contact">Let's talk ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <p class="eyebrow">Independent marketing & creative studio</p>
+
+      <h1>
+        Make your<br>
+        presence <em>matter.</em>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-description">
+          Thoughtful marketing and creative work for businesses ready to
+          communicate clearly, connect with people, and move forward.
+        </p>
+
+        <a class="text-link" href="#services">
+          Explore what we do <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="intro container" id="about">
+      <div>
+        <p class="eyebrow">01 / The studio</p>
+      </div>
+
+      <div>
+        <h2>
+          Good marketing starts with understanding what makes a business worth
+          paying attention to.
+        </h2>
+
+        <div class="intro-copy" style="margin-top: 28px;">
+          <p>
+            Coveted Digital is an independent marketing and creative studio
+            built around clear thinking, strong ideas, and purposeful execution.
+          </p>
+
+          <p>
+            From shaping a brand's message to creating content and managing
+            digital campaigns, the goal is simple: make every part of your
+            presence work together.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services container" id="services">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / What we do</p>
+          <h2>Practical creativity.<br>Purposeful marketing.</h2>
+        </div>
+
+        <p class="section-note">
+          A connected approach to building and communicating your business.
+        </p>
+      </div>
+
+      <div class="service-list">
+        <article class="service">
+          <span class="service-number">01</span>
+          <h3>Marketing strategy</h3>
+          <p>
+            Positioning, messaging, audience understanding, and a clear plan
+            for where to focus your marketing efforts.
+          </p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service">
+          <span class="service-number">02</span>
+          <h3>Digital advertising</h3>
+          <p>
+            Paid social and search campaigns designed around your business
+            objectives, audience, and available budget.
+          </p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service">
+          <span class="service-number">03</span>
+          <h3>Content & social media</h3>
+          <p>
+            Photography, video, creative direction, and social content that
+            gives people a reason to notice and engage with your brand.
+          </p>
+          <span class="service-arrow">↗</span>
+        </article>
+
+        <article class="service">
+          <span class="service-number">04</span>
+          <h3>Brand & web presence</h3>
+          <p>
+            Brand development, visual identity, website design, and the
+            digital foundations that help a business show up consistently.
+          </p>
+          <span class="service-arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach container" id="approach">
+      <div>
+        <p class="eyebrow">03 / The approach</p>
+        <h2>Less noise.<br>More intention.</h2>
+      </div>
+
+      <div class="approach-copy">
+        <p>
+          Marketing shouldn't be a collection of disconnected tasks. It should
+          tell a consistent story about who you are, what you offer, and why
+          it matters.
+        </p>
+
+        <p>
+          We bring strategy and creative execution together, keeping the work
+          collaborative, considered, and grounded in the needs of your business.
+        </p>
+
+        <p>
+          No unnecessary complexity. Just thoughtful work, clear communication,
+          and a focus on making progress.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact container" id="contact">
+      <p class="eyebrow">04 / Start a conversation</p>
+
+      <h2>
+        Have something<br>
+        worth building?
+      </h2>
+
+      <div class="contact-bottom">
+        <p>
+          Tell us a little about your business, what you're working toward,
+          and where you could use a hand. Let's start there.
+        </p>
+
+        <!-- Replace YOUR_EMAIL_HERE with your real business email address. -->
+        <a
+          class="contact-link"
+          href="mailto:tosh.demello@gmail.com?subject=Project%20inquiry"
+        >
+          Get in touch ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">COVETED DIGITAL</span>
+      <span>Independent by design.</span>
+      <span>© <span id="year"></span> Coveted Digital</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
