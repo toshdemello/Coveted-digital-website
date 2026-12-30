@@ -2,1041 +2,1210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1e9">
-<meta name="description" content="Coveted Digital is an independent creative and marketing studio in Central Oregon. Thoughtful strategy, digital advertising, content, web design and print campaigns.">
-<title>Coveted Digital — Independent Marketing & Creative Studio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --paper: #f4f1e9;
-  --paper-dark: #e9e5da;
-  --ink: #20251f;
-  --muted: #77796f;
-  --green: #303d30;
-  --green-dark: #202b22;
-  --line: rgba(32,37,31,.17);
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
-  --max: 1240px;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-
-button { font: inherit; }
-
-.container {
-  width: min(var(--max), calc(100% - 100px));
-  margin: 0 auto;
-}
-
-.eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .19em;
-  text-transform: uppercase;
-  line-height: 1.6;
-}
-
-.serif { font-family: var(--serif); }
-
-.site-header {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  border-bottom: 1px solid rgba(32,37,31,.13);
-}
-
-.header-inner {
-  width: min(var(--max), calc(100% - 100px));
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  display: inline-flex;
-  flex-direction: column;
-  line-height: 1.05;
-  letter-spacing: .22em;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.logo span:last-child {
-  font-size: 9px;
-  letter-spacing: .39em;
-  margin-top: 6px;
-  text-align: center;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 35px;
-  font-size: 12px;
-}
-
-.nav a:not(.nav-cta) {
-  transition: opacity .2s;
-}
-
-.nav a:hover { opacity: .55; }
-
-.nav-cta {
-  border: 1px solid var(--ink);
-  padding: 12px 18px;
-  transition: .2s;
-}
-
-.nav-cta:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: var(--ink);
-  font-size: 25px;
-  cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 690px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg,
-      rgba(244,241,233,.98) 0%,
-      rgba(244,241,233,.94) 34%,
-      rgba(244,241,233,.50) 58%,
-      rgba(244,241,233,.04) 100%),
-    linear-gradient(0deg, rgba(27,36,29,.18), transparent 45%),
-    url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(var(--max), calc(100% - 100px));
-  margin: 75px auto 0;
-  padding: 65px 0 85px;
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(58px, 7.5vw, 104px);
-  font-weight: 500;
-  letter-spacing: -.055em;
-  line-height: .99;
-  max-width: 750px;
-  margin: 24px 0 26px;
-}
-
-.hero h1 em { font-weight: 500; }
-
-.hero-copy {
-  max-width: 390px;
-  color: #55594f;
-  font-size: 14px;
-  line-height: 1.85;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  background: var(--green);
-  color: white;
-  padding: 15px 21px;
-  margin-top: 24px;
-  font-size: 11px;
-  letter-spacing: .04em;
-  transition: background .2s, transform .2s;
-}
-
-.button:hover {
-  background: var(--green-dark);
-  transform: translateY(-2px);
-}
-
-.button-outline {
-  display: inline-flex;
-  border: 1px solid currentColor;
-  padding: 13px 18px;
-  font-size: 11px;
-  transition: .2s;
-}
-
-.button-outline:hover {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* SERVICES STRIP */
-
-.service-strip {
-  padding: 45px 0 48px;
-  border-bottom: 1px solid var(--line);
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.service-mini {
-  text-align: center;
-  padding: 8px 25px;
-  border-right: 1px solid var(--line);
-}
-
-.service-mini:last-child { border: 0; }
-
-.service-symbol {
-  font-family: var(--serif);
-  font-size: 34px;
-  line-height: 1;
-  margin-bottom: 13px;
-}
-
-.service-mini h3 {
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-
-.service-mini p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-  max-width: 190px;
-  margin: auto;
-}
-
-/* INTRO */
-
-.intro {
-  padding: 125px 0 120px;
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  gap: 90px;
-  align-items: start;
-}
-
-.section-number {
-  color: var(--muted);
-  padding-top: 10px;
-}
-
-.intro h2 {
-  font-family: var(--serif);
-  font-size: clamp(36px, 4.5vw, 59px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -.035em;
-  max-width: 720px;
-  margin: 0 0 28px;
-}
-
-.intro-copy {
-  max-width: 610px;
-  color: #65675e;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.intro-copy p { margin: 0 0 17px; }
-
-/* SERVICES */
-
-.services {
-  padding: 100px 0 110px;
-  background: var(--paper-dark);
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 55px;
-}
-
-.section-heading h2 {
-  font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 62px);
-  line-height: 1.05;
-  letter-spacing: -.04em;
-  font-weight: 500;
-  margin: 13px 0 0;
-}
-
-.section-heading p {
-  max-width: 300px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-.service-list {
-  border-top: 1px solid var(--line);
-}
-
-.service-row {
-  display: grid;
-  grid-template-columns: 80px 1fr 1fr 30px;
-  gap: 25px;
-  align-items: center;
-  padding: 27px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.service-index {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.service-row h3 {
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 500;
-  margin: 0;
-}
-
-.service-row p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 370px;
-  margin: 0;
-}
-
-.service-arrow {
-  font-size: 21px;
-  text-align: right;
-}
-
-/* PORTFOLIO */
-
-.portfolio {
-  padding: 120px 0 125px;
-  overflow: hidden;
-}
-
-.portfolio-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 35px;
-  margin-bottom: 42px;
-}
-
-.portfolio h2 {
-  font-family: var(--serif);
-  font-size: clamp(42px, 5.5vw, 68px);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.05;
-  margin: 15px 0;
-}
-
-.portfolio-intro p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  max-width: 420px;
-  margin: 0;
-}
-
-.portfolio-link {
-  font-size: 11px;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 7px;
-  white-space: nowrap;
-}
-
-.flyer-frame {
-  position: relative;
-  background: #ded9ce;
-  overflow: hidden;
-}
-
-.flyer-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform .5s ease;
-}
-
-.flyer-frame:hover .flyer-image {
-  transform: scale(1.015);
-}
-
-.portfolio-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  padding-top: 20px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.portfolio-caption strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.portfolio-note {
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 20px;
-  max-width: 650px;
-}
-
-/* APPROACH */
-
-.approach {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 390px;
-  background: var(--green);
-  color: var(--paper);
-}
-
-.approach-image {
-  min-height: 390px;
-  background:
-    linear-gradient(90deg, rgba(28,39,30,.1), rgba(28,39,30,.15)),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85") center / cover;
-}
-
-.approach-content {
-  padding: 85px clamp(35px, 7vw, 110px);
-  align-self: center;
-}
-
-.approach-content h2 {
-  font-family: var(--serif);
-  font-size: clamp(39px, 4vw, 57px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -.04em;
-  margin: 20px 0;
-}
-
-.approach-content p {
-  color: rgba(244,241,233,.75);
-  font-size: 13px;
-  line-height: 1.9;
-  max-width: 440px;
-}
-
-/* CONTACT */
-
-.contact {
-  padding: 110px 0;
-  background: #e8e5da;
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.contact h2 {
-  font-family: var(--serif);
-  font-size: clamp(44px, 5.5vw, 68px);
-  font-weight: 500;
-  letter-spacing: -.045em;
-  line-height: 1.05;
-  margin: 18px 0 0;
-}
-
-.contact-copy {
-  color: #66695f;
-  font-size: 13px;
-  line-height: 1.9;
-  max-width: 430px;
-}
-
-.contact-copy a {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 7px;
-  font-size: 12px;
-}
-
-/* FOOTER */
-
-.footer {
-  padding: 28px 0;
-  background: var(--paper);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
-
-.footer-brand {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .2em;
-}
-
-.footer-note, .footer-meta {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.footer-meta a { margin-left: 16px; }
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-  .container,
-  .header-inner,
-  .hero-content {
-    width: calc(100% - 42px);
-  }
-
-  .site-header { height: 70px; }
-
-  .menu-toggle { display: block; }
-
-  .nav {
-    display: none;
-    position: absolute;
-    top: 69px;
-    left: 0;
-    right: 0;
-    padding: 25px 22px 30px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    box-shadow: 0 12px 22px rgba(0,0,0,.06);
-  }
-
-  .nav.open { display: flex; }
-
-  .nav a {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav .nav-cta {
-    margin-top: 15px;
-    text-align: center;
-    padding: 14px;
-    border: 1px solid var(--ink);
-  }
-
-  .hero {
-    min-height: 650px;
-    align-items: end;
-    background:
-      linear-gradient(0deg,
-        rgba(244,241,233,.98) 0%,
-        rgba(244,241,233,.92) 38%,
-        rgba(244,241,233,.18) 100%),
-      url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85") center / cover;
-  }
-
-  .hero-content {
-    margin: 0 auto;
-    padding: 0 0 65px;
-  }
-
-  .hero h1 {
-    font-size: clamp(53px, 13vw, 76px);
-    margin: 20px 0;
-    max-width: 550px;
-  }
-
-  .hero-copy {
-    font-size: 13px;
-    max-width: 340px;
-  }
-
-  .service-strip { padding: 30px 0; }
-
-  .service-grid {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 28px;
-  }
-
-  .service-mini {
-    padding: 8px 12px;
-  }
-
-  .service-mini:nth-child(2) { border-right: 0; }
-
-  .service-mini h3 { font-size: 17px; }
-
-  .service-mini p { font-size: 10px; }
-
-  .intro { padding: 78px 0; }
-
-  .intro-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .intro h2 { font-size: 42px; }
-
-  .intro-copy { font-size: 13px; }
-
-  .services { padding: 75px 0; }
-
-  .section-heading {
-    display: block;
-    margin-bottom: 35px;
-  }
-
-  .section-heading h2 { font-size: 43px; }
-
-  .section-heading p {
-    margin-top: 18px;
-    max-width: 340px;
-  }
-
-  .service-row {
-    grid-template-columns: 32px 1fr 20px;
-    gap: 12px;
-    padding: 22px 0;
-  }
-
-  .service-row h3 { font-size: 21px; }
-
-  .service-row p {
-    grid-column: 2;
-    font-size: 11px;
-    margin-top: -5px;
-  }
-
-  .service-arrow {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .portfolio { padding: 78px 0; }
-
-  .portfolio-intro {
-    display: block;
-    margin-bottom: 30px;
-  }
-
-  .portfolio h2 { font-size: 45px; }
-
-  .portfolio-intro p { font-size: 12px; }
-
-  .portfolio-link {
-    display: inline-block;
-    margin-top: 20px;
-  }
-
-  .flyer-frame { margin: 0 -4px; }
-
-  .portfolio-caption {
-    display: block;
-    font-size: 10px;
-  }
-
-  .portfolio-caption span {
-    display: block;
-    margin-top: 7px;
-  }
-
-  .approach {
-    grid-template-columns: 1fr;
-  }
-
-  .approach-image { min-height: 250px; }
-
-  .approach-content {
-    padding: 55px 25px 65px;
-  }
-
-  .approach-content h2 { font-size: 44px; }
-
-  .contact { padding: 78px 0; }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .contact h2 { font-size: 48px; }
-
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .footer-meta a { margin-left: 0; margin-right: 14px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-  }
-}<section class="intro" id="about">
-  <div class="container intro-grid">
-
-    <div class="about-visual">
-      <img
-        class="about-forest-art"
-        src="forest-topography.png"
-        alt="Illustrated Central Oregon forest and topographic lines"
-      />
-
-      <div class="about-copy-overlay">
-        <div class="eyebrow section-number">01 / The studio</div>
-
-        <h2>
-          Good marketing starts with understanding what makes a business worth paying attention to.
-        </h2>
-
-        <div class="intro-copy">
-          <p>
-            Coveted Digital is an independent marketing and creative studio
-            built around clear thinking, strong ideas, and purposeful execution.
-          </p>
-
-          <p>
-            From shaping a brand's message to creating content, designing
-            promotional material and managing digital campaigns, the goal is
-            simple: make every part of your presence work together.
-          </p>
-
-          <p>
-            Based in Central Oregon. Working with businesses that value
-            thoughtful creative and practical marketing.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="description" content="Coveted Digital is a creative marketing studio serving Bend, Oregon and Central Oregon businesses with thoughtful advertising, marketing materials and digital creative.">
+
+  <title>Coveted Digital | Creative Marketing Studio — Bend, Oregon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f3f0e7;
+      --cream-dark: #e9e5d9;
+      --green: #263b2d;
+      --green-light: #405943;
+      --ink: #252820;
+      --muted: #77796f;
+      --line: rgba(38, 59, 45, .2);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --max-width: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--green-light);
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    .section-intro {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 18px;
+    }
+
+    /* Background landscape artwork */
+
+    .landscape-art {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      color: var(--green);
+      opacity: .13;
+    }
+
+    .landscape-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-landscape {
+      width: min(720px, 75vw);
+      right: -90px;
+      bottom: 10px;
+      opacity: .17;
+    }
+
+    .process-landscape {
+      width: 440px;
+      right: -80px;
+      bottom: -20px;
+      opacity: .12;
+    }
+
+    .contact-landscape {
+      width: 420px;
+      right: -60px;
+      bottom: -30px;
+      opacity: .13;
+    }
+
+    /* Header */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(243, 240, 231, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      letter-spacing: .045em;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .brand-subtitle {
+      margin-top: 5px;
+      font-size: 8px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .desktop-nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: color .2s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--green-light);
+    }
+
+    .outline-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .outline-button:hover {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--green);
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    .mobile-nav {
+      display: none;
+      padding: 10px 32px 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-nav a {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 105px 0 115px;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(52px, 7.5vw, 94px);
+      letter-spacing: -.055em;
+      line-height: .99;
+      color: var(--green);
+    }
+
+    .hero h1 em {
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 540px;
+      margin-top: 28px;
+      color: #5e6258;
+      font-size: clamp(15px, 1.5vw, 18px);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 25px;
+      background: var(--green);
+      color: var(--cream);
+      border: 1px solid var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .primary-button:hover {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .hero-note {
+      margin-top: 54px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero-note::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--green);
+    }
+
+    /* Intro strip */
+
+    .intro-strip {
+      background: var(--green);
+      color: var(--cream);
+      padding: 27px 0;
+    }
+
+    .intro-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .intro-strip p {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2vw, 24px);
+      letter-spacing: -.01em;
+    }
+
+    .intro-strip span {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      opacity: .75;
+      white-space: nowrap;
+    }
+
+    /* Flyers */
+
+    .flyers-section {
+      padding: 115px 0 125px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flyers-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+
+    .flyers-heading-row .section-heading {
+      max-width: 620px;
+    }
+
+    .flyers-heading-row .section-intro {
+      max-width: 350px;
+      margin-top: 0;
+    }
+
+    .flyer-frame {
+      position: relative;
+      padding: 15px;
+      background: #fffdf8;
+      border: 1px solid rgba(38, 59, 45, .16);
+      box-shadow: 0 18px 45px rgba(34, 39, 30, .1);
+    }
+
+    .flyer-image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+      object-position: center;
+      background: #e9e5d9;
+    }
+
+    .flyer-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 19px 4px 3px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .flyer-caption span:last-child {
+      color: var(--muted);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .flyer-services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: 55px;
+    }
+
+    .flyer-service {
+      padding: 27px 25px;
+      border-right: 1px solid var(--line);
+    }
+
+    .flyer-service:last-child {
+      border-right: 0;
+    }
+
+    .flyer-service h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .flyer-service p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Process */
+
+    .process-section {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 0;
+      background: var(--cream-dark);
+    }
+
+    .process-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 55px;
+    }
+
+    .process-card {
+      padding: 28px 25px;
+      border: 1px solid var(--line);
+      background: rgba(243, 240, 231, .55);
+    }
+
+    .process-number {
+      font-family: var(--serif);
+      font-size: 38px;
+      color: var(--green-light);
+    }
+
+    .process-card h3 {
+      margin-top: 20px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .process-card p {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Services */
+
+    .services-section {
+      padding: 115px 0;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .services-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .service-row span {
+      font-family: var(--serif);
+      color: var(--green-light);
+      font-size: 18px;
+    }
+
+    .service-row h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--green);
+    }
+
+    .service-row p {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Local section */
+
+    .local-section {
+      padding: 90px 0;
+      background: var(--green);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .local-section .eyebrow {
+      color: #c5d0bb;
+    }
+
+    .local-section .section-heading {
+      max-width: 760px;
+      margin-top: 20px;
+    }
+
+    .local-section p {
+      max-width: 610px;
+      margin-top: 22px;
+      color: rgba(243, 240, 231, .76);
+      font-size: 15px;
+    }
+
+    .local-section .outline-button {
+      margin-top: 32px;
+      border-color: var(--cream);
+      color: var(--cream);
+    }
+
+    .local-section .outline-button:hover {
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    .local-art {
+      position: absolute;
+      right: 0;
+      bottom: -5px;
+      width: min(55%, 650px);
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .local-art svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .contact-inner .section-heading {
+      margin-top: 18px;
+    }
+
+    .contact-inner > p {
+      max-width: 570px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-button {
+      margin-top: 35px;
+    }
+
+    .contact-address {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+      padding: 35px 0;
+      background: var(--cream-dark);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--green);
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-light);
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 800px) {
+      .container {
+        width: calc(100% - 40px);
+      }
+
+      .header-inner {
+        min-height: 72px;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 85px 0 90px;
+      }
+
+      .hero h1 {
+        font-size: clamp(49px, 12vw, 76px);
+      }
+
+      .hero-landscape {
+        width: 100%;
+        right: -110px;
+        bottom: 0;
+      }
+
+      .intro-strip-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .flyers-section,
+      .services-section {
+        padding: 85px 0;
+      }
+
+      .flyers-heading-row {
+        display: block;
+        margin-bottom: 30px;
+      }
+
+      .flyers-heading-row .section-intro {
+        margin-top: 16px;
+      }
+
+      .flyer-frame {
+        padding: 9px;
+      }
+
+      .flyer-image {
+        aspect-ratio: 3 / 2;
+      }
+
+      .flyer-caption {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 9px;
+      }
+
+      .flyer-caption span:last-child {
+        text-align: left;
+      }
+
+      .flyer-services {
+        grid-template-columns: 1fr;
+        margin-top: 38px;
+      }
+
+      .flyer-service {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 21px 5px;
+      }
+
+      .flyer-service:last-child {
+        border-bottom: 0;
+      }
+
+      .process-section {
+        padding: 85px 0;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 35px;
+      }
+
+      .process-card {
+        padding: 23px;
+      }
+
+      .services-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .local-section {
+        padding: 80px 0;
+      }
+
+      .local-art {
+        width: 100%;
+        right: -90px;
+        opacity: .12;
+      }
+
+      .contact-section {
+        padding: 90px 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 34px);
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions a {
+        width: 100%;
+      }
+
+      .section-heading {
+        font-size: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="#home" aria-label="Coveted Digital home">
-      <span>COVETED</span>
-      <span>DIGITAL</span>
-    </a>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Coveted Digital home">
+        <span class="brand-name">COVETED DIGITAL</span>
+        <span class="brand-subtitle">Creative marketing studio</span>
+      </a>
 
-    <button class="menu-toggle" aria-label="Open navigation"
-      aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#advertising">Advertising</a>
+        <a href="#process">Our approach</a>
+        <a href="#services">Services</a>
+        <a class="outline-button" href="mailto:tosh.demello@gmail.com?subject=Coveted%20Digital%20Inquiry">Let's talk</a>
+      </nav>
 
-    <nav class="nav" id="main-nav">
-      <a href="#about">About</a>
+      <button
+        class="mobile-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNav">
+        ☰
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#advertising">Advertising</a>
+      <a href="#process">Our approach</a>
       <a href="#services">Services</a>
-      <a href="#approach">Approach</a>
-      <a href="#portfolio">Portfolio</a>
-      <a class="nav-cta" href="#contact">Let's talk ↗</a>
+      <a href="mailto:tosh.demello@gmail.com?subject=Coveted%20Digital%20Inquiry">Contact</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Independent marketing & creative studio · Central Oregon</div>
-    <h1>Make your<br>presence <em>matter.</em></h1>
-    <p class="hero-copy">
-      Thoughtful marketing and creative work for businesses ready to
-      communicate clearly, connect with people, and move forward.
-    </p>
-    <a class="button" href="#services">Explore what we do <span>↗</span></a>
-  </div>
-</section>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="landscape-art hero-landscape" aria-hidden="true">
+        <svg viewBox="0 0 900 420" fill="none">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 350 L160 190 L245 270 L410 90 L570 265 L660 180 L895 355"/>
+            <path d="M160 190 L190 222 L215 211 L245 270"/>
+            <path d="M410 90 L448 143 L477 130 L510 195 L570 265"/>
+            <path d="M660 180 L690 216 L716 205 L745 244"/>
+            <path d="M0 370 Q220 330 420 365 T900 365"/>
+            <path d="M0 388 Q220 350 420 385 T900 383"/>
+            <path d="M75 340 L75 280 M75 280 L48 316 M75 280 L101 316 M75 295 L55 329 M75 295 L95 329"/>
+            <path d="M800 350 L800 260 M800 260 L765 307 M800 260 L835 307 M800 285 L775 325 M800 285 L825 325"/>
+            <path d="M845 350 L845 295 M845 295 L824 326 M845 295 L866 326"/>
+          </g>
+        </svg>
+      </div>
 
-<section class="service-strip" aria-label="Our capabilities">
-  <div class="container service-grid">
-    <div class="service-mini">
-      <div class="service-symbol">⌁</div>
-      <h3>Marketing Strategy</h3>
-      <p>Positioning, messaging, and a clear plan for growth.</p>
-    </div>
-    <div class="service-mini">
-      <div class="service-symbol">▥</div>
-      <h3>Digital Advertising</h3>
-      <p>Paid campaigns designed to reach the right people.</p>
-    </div>
-    <div class="service-mini">
-      <div class="service-symbol">◎</div>
-      <h3>Content & Social</h3>
-      <p>Photography, video and content that gets noticed.</p>
-    </div>
-    <div class="service-mini">
-      <div class="service-symbol">⌑</div>
-      <h3>Brand & Web</h3>
-      <p>Strategic design and development for lasting impact.</p>
-    </div>
-  </div>
-</section>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Independent creative studio · Bend, Oregon</div>
 
-<section class="intro" id="about">
-  <div class="container intro-grid">
+          <h1>
+            Make your<br>
+            <em>presence matter.</em>
+          </h1>
 
-    <div class="about-visual">
-      <img
-        class="about-forest-art"
-        src="forest-topography.png"
-        alt="Illustrated Central Oregon forest and topographic lines"
-      />
-
-      <div class="about-copy-overlay">
-        <div class="eyebrow section-number">01 / The studio</div>
-
-        <h2>
-          Good marketing starts with understanding what makes a business worth paying attention to.
-        </h2>
-
-        <div class="intro-copy">
-          <p>
-            Coveted Digital is an independent marketing and creative studio
-            built around clear thinking, strong ideas, and purposeful execution.
+          <p class="hero-description">
+            Thoughtful marketing and creative work for local businesses.
+            From print advertising to digital presence, we help good
+            businesses show up with clarity and purpose.
           </p>
 
-          <p>
-            From shaping a brand's message to creating content, designing
-            promotional material and managing digital campaigns, the goal is
-            simple: make every part of your presence work together.
-          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#advertising">
+              Explore advertising
+            </a>
+            <a class="outline-button" href="mailto:tosh.demello@gmail.com?subject=Let's%20work%20together">
+              Start a conversation
+            </a>
+          </div>
 
-          <p>
-            Based in Central Oregon. Working with businesses that value
-            thoughtful creative and practical marketing.
-          </p>
+          <div class="hero-note">
+            Built for Central Oregon businesses
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
+    <!-- Intro -->
+    <section class="intro-strip">
+      <div class="container intro-strip-inner">
+        <p>Creative thinking. Local perspective. Meaningful work.</p>
+        <span>Bend · Redmond · Sisters · Central Oregon</span>
+      </div>
+    </section>
+
+    <!-- Advertising / Flyers -->
+    <section class="flyers-section" id="advertising">
+      <div class="container">
+        <div class="flyers-heading-row">
+          <div>
+            <div class="eyebrow">Print advertising & marketing</div>
+            <h2 class="section-heading">
+              Get your business<br>in front of the right people.
+            </h2>
+          </div>
+
+          <p class="section-intro">
+            Professionally designed advertising that gives local
+            businesses a thoughtful, tangible way to connect with
+            their community.
+          </p>
+        </div>
+
+        <div class="flyer-frame">
+          <img
+            class="flyer-image"
+            src="coveted-campaign-flyers.png"
+            alt="Three sample marketing flyer concepts for HVAC, real estate and landscaping businesses in Central Oregon"
+            loading="lazy">
+
+          <div class="flyer-caption">
+            <span>Advertising concepts for local businesses</span>
+            <span>HVAC · Real estate · Landscaping</span>
+          </div>
+        </div>
+
+        <div class="flyer-services">
+          <div class="flyer-service">
+            <h3>Thoughtful design</h3>
+            <p>Clear, professional creative built around your business and its message.</p>
+          </div>
+
+          <div class="flyer-service">
+            <h3>Local visibility</h3>
+            <p>Marketing materials designed to help your business stand out in the community.</p>
+          </div>
+
+          <div class="flyer-service">
+            <h3>Made to connect</h3>
+            <p>Strong messaging and clear calls to action that make it easy to take the next step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process-section" id="process">
+      <div class="landscape-art process-landscape" aria-hidden="true">
+        <svg viewBox="0 0 600 330" fill="none">
+          <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 240 L115 120 L190 190 L310 55 L430 190 L510 115 L600 215"/>
+            <path d="M310 55 L340 105 L370 95 L400 150 L430 190"/>
+            <path d="M0 265 Q150 225 300 260 T600 250"/>
+            <path d="M0 285 Q150 245 300 280 T600 270"/>
+            <path d="M90 250 L90 190 L60 230 L90 210 L120 240"/>
+            <path d="M90 205 L70 230 M90 205 L110 230"/>
+            <path d="M525 240 L525 170 L490 215 M525 170 L560 215 M525 195 L500 230 M525 195 L550 230"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container process-content">
+        <div class="eyebrow">A straightforward approach</div>
+        <h2 class="section-heading">Good work starts<br>with a clear plan.</h2>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-number">01</div>
+            <h3>Understand</h3>
+            <p>
+              We learn about your business, your audience and what
+              you want your marketing to accomplish.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">02</div>
+            <h3>Create</h3>
+            <p>
+              We develop the creative direction, messaging and
+              materials that bring your ideas to life.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">03</div>
+            <h3>Connect</h3>
+            <p>
+              We help put your business in front of people through
+              considered marketing and advertising.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <div class="container services-layout">
+        <div>
+          <div class="eyebrow">What we do</div>
+          <h2 class="section-heading">
+            Creative support<br>for growing businesses.
+          </h2>
+          <p class="section-intro">
+            A flexible creative partner for businesses looking to
+            build a stronger brand and communicate more effectively.
+          </p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-row">
+            <span>01</span>
+            <div>
+              <h3>Print & advertising</h3>
+              <p>Flyers, promotional materials, campaigns and business advertising.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span>02</span>
+            <div>
+              <h3>Brand identity</h3>
+              <p>Visual direction, brand development and consistent creative.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span>03</span>
+            <div>
+              <h3>Photography & video</h3>
+              <p>Visual content that communicates the character of your business.</p>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <span>04</span>
+            <div>
+              <h3>Digital media & web</h3>
+              <p>Digital content and website design for a stronger online presence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Central Oregon -->
+    <section class="local-section">
+      <div class="local-art" aria-hidden="true">
+        <svg viewBox="0 0 700 350" fill="none">
+          <g stroke="#f3f0e7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 255 L135 125 L215 205 L345 55 L485 205 L560 130 L700 250"/>
+            <path d="M345 55 L380 105 L405 95 L445 165 L485 205"/>
+            <path d="M0 280 Q160 240 350 275 T700 275"/>
+            <path d="M0 300 Q160 260 350 295 T700 295"/>
+            <path d="M90 270 L90 195 L55 240 L90 220 L125 255"/>
+            <path d="M90 215 L65 250 M90 215 L115 250"/>
+            <path d="M610 270 L610 180 L570 235 M610 180 L650 235 M610 210 L580 255 M610 210 L640 255"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="eyebrow">Rooted in Central Oregon</div>
+        <h2 class="section-heading">
+          Local businesses deserve<br>creative that feels local.
+        </h2>
+
         <p>
-          Based in Central Oregon. Working with businesses that value
-          thoughtful creative and practical marketing.
+          Based in Bend, Oregon, Coveted Digital works with businesses
+          throughout Central Oregon. We believe good marketing starts
+          with understanding the people, places and communities behind
+          the businesses we work with.
         </p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="services" id="services">
-  <div class="container">
-    <div class="section-heading">
+        <a class="outline-button" href="mailto:tosh.demello@gmail.com?subject=Central%20Oregon%20Business%20Inquiry">
+          Work with Coveted Digital
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="landscape-art contact-landscape" aria-hidden="true">
+        <svg viewBox="0 0 600 330" fill="none">
+          <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 250 L130 130 L220 210 L350 65 L480 210 L600 115"/>
+            <path d="M350 65 L380 115 L410 100 L450 170 L480 210"/>
+            <path d="M0 275 Q150 235 300 270 T600 260"/>
+            <path d="M0 295 Q150 255 300 290 T600 280"/>
+            <path d="M95 255 L95 190 L60 235 M95 190 L130 235 M95 215 L70 250 M95 215 L120 250"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="contact-inner">
+          <div class="eyebrow">Let's make something meaningful</div>
+          <h2 class="section-heading">
+            Have a project<br>in mind?
+          </h2>
+
+          <p>
+            Whether you're looking to promote your business, develop
+            your brand or create something new, we'd love to hear
+            what you're working on.
+          </p>
+
+          <a
+            class="primary-button contact-button"
+            href="mailto:tosh.demello@gmail.com?subject=Coveted%20Digital%20Project%20Inquiry&body=Hi%20Tosh%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20project.%0A%0ABusiness%3A%0AProject%20details%3A%0A%0AThanks%2C">
+            Email Coveted Digital
+          </a>
+
+          <div class="contact-address">
+            <a href="mailto:tosh.demello@gmail.com">tosh.demello@gmail.com</a>
+            <span> · Bend, Oregon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <div class="eyebrow">02 / What we do</div>
-        <h2>Practical creativity.<br><em>Purposeful marketing.</em></h2>
-      </div>
-      <p>
-        Good creative should do more than look good. It should make
-        your business easier to understand, remember and choose.
-      </p>
-    </div>
-
-    <div class="service-list">
-      <div class="service-row">
-        <span class="service-index">01</span>
-        <h3>Brand & Creative Direction</h3>
-        <p>Brand identity, visual direction, messaging and design systems that give your business a clear and consistent presence.</p>
-        <span class="service-arrow">↗</span>
+        <div class="footer-brand">Coveted Digital</div>
+        <div class="footer-copy">Independent creative studio · Bend, Oregon</div>
       </div>
 
-      <div class="service-row">
-        <span class="service-index">02</span>
-        <h3>Print & Promotional Design</h3>
-        <p>Flyers, postcards, door hangers, direct mail, menus and promotional campaigns designed to turn attention into action.</p>
-        <span class="service-arrow">↗</span>
-      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#advertising">Advertising</a>
+        <a href="#services">Services</a>
+        <a href="mailto:tosh.demello@gmail.com">Email</a>
+      </nav>
 
-      <div class="service-row">
-        <span class="service-index">03</span>
-        <h3>Digital Advertising</h3>
-        <p>Thoughtful paid social and search campaigns, creative testing and messaging built around your business goals.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-      <div class="service-row">
-        <span class="service-index">04</span>
-        <h3>Photography & Content</h3>
-        <p>Original photography, video and social content that gives people a reason to stop, look and connect.</p>
-        <span class="service-arrow">↗</span>
-      </div>
-
-      <div class="service-row">
-        <span class="service-index">05</span>
-        <h3>Web Design & Presence</h3>
-        <p>Clean, useful websites and digital experiences that communicate what you do and make the next step clear.</p>
-        <span class="service-arrow">↗</span>
+      <div class="footer-copy">
+        © <span id="year"></span> Coveted Digital
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section class="portfolio" id="portfolio">
-  <div class="container">
-    <div class="portfolio-intro">
-      <div>
-        <div class="eyebrow">03 / Print & promotional campaigns</div>
-        <h2>Real work.<br><em>Real impact.</em></h2>
-        <p>
-          From seasonal promotions to lead generation, useful design
-          gives local businesses another way to get noticed.
-        </p>
-      </div>
-      <a class="portfolio-link" href="#contact">Discuss a campaign ↗</a>
-    </div>
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
 
-    <div class="flyer-frame">
-      <img
-        class="flyer-image"
-        src="coveted-campaign-flyers.png"
-        alt="Three sample promotional flyer concepts for an HVAC company, a real estate agent and a landscaping business"
-        loading="lazy">
-    </div>
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
 
-    <div class="portfolio-caption">
-      <strong>Promotional print concepts</strong>
-      <span>HVAC · Real estate · Landscaping</span>
-    </div>
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
 
-    <p class="portfolio-note">
-      These are illustrative campaign concepts. Business names, contact
-      information, offers and QR codes are placeholders; final client
-      artwork is customized and supplied with verified details and
-      print-ready files.
-    </p>
-  </div>
-</section>
+    // Close mobile navigation after selecting a link
+    mobileNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
 
-<section class="approach" id="approach">
-  <div class="approach-image" role="img" aria-label="Evergreen forest in the Pacific Northwest"></div>
-  <div class="approach-content">
-    <div class="eyebrow">04 / The approach</div>
-    <h2>Less noise.<br><em>More intention.</em></h2>
-    <p>
-      We focus on strategy, creativity and collaboration — delivering
-      marketing that feels considered, useful and connected to the
-      people you're trying to reach.
-    </p>
-    <a class="button-outline" href="#contact">Let's make something matter ↗</a>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="container contact-grid">
-    <div>
-      <div class="eyebrow">05 / Start a conversation</div>
-      <h2>Have something<br><em>worth building?</em></h2>
-    </div>
-    <div class="contact-copy">
-      <p>
-        Tell us a little about your business, what you're working toward,
-        and where you could use a hand. Whether it's a new brand, a
-        promotional campaign or a stronger digital presence, let's start there.
-      </p>
-      <!-- Replace this email with your preferred business email before launch. -->
-      <a href="mailto:tosh.demello@gmail.com">Get in touch ↗</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">COVETED DIGITAL</div>
-    <div class="footer-note">Independent by design.</div>
-    <div class="footer-meta">
-      © <span id="year"></span> Coveted Digital
-      <a href="#home">Back to top ↑</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".nav");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-  menuButton.textContent = isOpen ? "×" : "☰";
-});
-
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    menuButton.textContent = "☰";
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
