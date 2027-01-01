@@ -984,7 +984,21 @@
         transition-duration: .01ms !important;
       }
     }
-  </style>
+  
+    /* Final desktop hero overrides: keep the composition aligned with the approved mockup. */
+    @media (min-width: 801px) {
+      .hero { min-height: 790px; }
+      .hero-inner { padding: 70px 28px 230px; }
+      .hero-copy { max-width: 1040px; margin: 0 auto; text-align: center; }
+      .hero .eyebrow { font-size: 14px; letter-spacing: .16em; }
+      .hero h1 { margin-top: 22px; font-size: clamp(64px, 8.5vw, 116px); line-height: .94; }
+      .hero-description { max-width: 1080px; margin: 28px auto 0; font-size: clamp(17px, 1.9vw, 22px); line-height: 1.65; }
+      .hero-actions { justify-content: center; margin-top: 34px; gap: 14px; }
+      .hero-actions a { min-width: 300px; }
+      .hero-note { justify-content: center; margin-top: 64px; font-size: 13px; letter-spacing: .13em; }
+      .hero-note::before { width: 82px; }
+    }
+</style>
 </head>
 
 <body>
