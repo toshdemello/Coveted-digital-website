@@ -17,4 +17,9 @@
 <h2>10. Changes to this policy</h2><p>We may update this Privacy Policy as our website, services, or legal obligations change. The effective date above indicates when the current version was published.</p>
 <h2>11. Contact</h2><p>For questions or privacy requests, contact:</p><p><strong>Coveted Digital</strong><br>Bend, Oregon<br>Email: <a href="mailto:tosh.demello@gmail.com?subject=Privacy%20Policy%20Inquiry">tosh.demello@gmail.com</a></p>
 <div class="notice"><strong>Note:</strong> This policy describes the website features and source code reviewed as of the effective date. If additional scripts, integrations, analytics, or services are enabled in the hosting dashboard, this policy should be reviewed and updated.</div></main>
-<footer class="footer"><div class="container footer-inner"><span>© 2027 Tosh Demello / Coveted Digital. All rights reserved.</span><span><a href="terms.html">Terms of Use</a><a href="index.html">Home</a></span></div></footer></body></html>
+<footer class="footer"><div class="container footer-inner"><span>© <span class="copyright-year"></span> Tosh Demello / Coveted Digital. All rights reserved.</span><span><a href="terms.html">Terms of Use</a><a href="index.html">Home</a></span></div></footer><script>
+    document.querySelectorAll(".copyright-year").forEach((element) => {
+      element.textContent = new Date().getFullYear();
+    });
+  </script>
+</body></html>
