@@ -105,10 +105,10 @@
     }
 
     .hero-landscape {
-      width: min(720px, 75vw);
-      right: -90px;
-      bottom: 10px;
-      opacity: .17;
+      width: 100%;
+      right: 0;
+      bottom: 0;
+      opacity: .82;
     }
 
     .process-landscape {
@@ -325,6 +325,59 @@
 
     /* Desktop hero composition */
     @media (min-width: 801px) {
+      .hero {
+        min-height: 790px;
+      }
+
+      .hero-inner {
+        padding: 70px 28px 230px;
+      }
+
+      .hero-copy {
+        max-width: 1040px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .hero .eyebrow {
+        font-size: 14px;
+        letter-spacing: .16em;
+      }
+
+      .hero h1 {
+        margin-top: 22px;
+        font-size: clamp(64px, 8.5vw, 116px);
+        line-height: .94;
+      }
+
+      .hero-description {
+        max-width: 1080px;
+        margin: 28px auto 0;
+        font-size: clamp(17px, 1.9vw, 22px);
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        margin-top: 34px;
+        gap: 14px;
+      }
+
+      .hero-actions a {
+        min-width: 300px;
+      }
+
+      .hero-note {
+        justify-content: center;
+        margin-top: 64px;
+        font-size: 13px;
+        letter-spacing: .13em;
+      }
+
+      .hero-note::before {
+        width: 82px;
+      }
+    }
       .hero {
         min-height: 790px;
       }
@@ -744,10 +797,57 @@
         font-size: clamp(49px, 12vw, 76px);
       }
 
+      .hero {
+        min-height: 720px;
+      }
+
+      .hero-inner {
+        padding: 75px 0 210px;
+      }
+
+      .hero-copy {
+        text-align: left;
+      }
+
+      .hero .eyebrow {
+        font-size: 11px;
+        letter-spacing: .19em;
+      }
+
+      .hero h1 {
+        font-size: clamp(49px, 12vw, 76px);
+        line-height: .99;
+      }
+
+      .hero-description {
+        margin-left: 0;
+        margin-right: 0;
+        font-size: clamp(15px, 1.5vw, 18px);
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-actions a {
+        min-width: 0;
+      }
+
+      .hero-note {
+        justify-content: flex-start;
+        margin-top: 54px;
+        font-size: 10px;
+      }
+
+      .hero-note::before {
+        width: 42px;
+      }
+
       .hero-landscape {
-        width: 100%;
-        right: -110px;
+        width: 150%;
+        right: -25%;
         bottom: 0;
+        opacity: .72;
       }
 
       .intro-strip-inner {
@@ -932,17 +1032,45 @@
     <!-- Hero -->
     <section class="hero" id="home">
       <div class="landscape-art hero-landscape" aria-hidden="true">
-        <svg viewBox="0 0 900 420" fill="none">
-          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 350 L160 190 L245 270 L410 90 L570 265 L660 180 L895 355"/>
-            <path d="M160 190 L190 222 L215 211 L245 270"/>
-            <path d="M410 90 L448 143 L477 130 L510 195 L570 265"/>
-            <path d="M660 180 L690 216 L716 205 L745 244"/>
-            <path d="M0 370 Q220 330 420 365 T900 365"/>
-            <path d="M0 388 Q220 350 420 385 T900 383"/>
-            <path d="M75 340 L75 280 M75 280 L48 316 M75 280 L101 316 M75 295 L55 329 M75 295 L95 329"/>
-            <path d="M800 350 L800 260 M800 260 L765 307 M800 260 L835 307 M800 285 L775 325 M800 285 L825 325"/>
-            <path d="M845 350 L845 295 M845 295 L824 326 M845 295 L866 326"/>
+        <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroMountain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#879486" stop-opacity=".68"/>
+              <stop offset="1" stop-color="#526653" stop-opacity=".82"/>
+            </linearGradient>
+            <linearGradient id="heroForest" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#536b55"/>
+              <stop offset="1" stop-color="#263b2d"/>
+            </linearGradient>
+          </defs>
+          <path fill="#a6afa0" opacity=".34" d="M0 390 170 285 290 330 475 210 600 275 790 105 930 250 1055 175 1230 300 1390 215 1600 330V520H0Z"/>
+          <path fill="url(#heroMountain)" d="M0 410 155 340 285 365 430 270 535 315 790 70 935 245 1015 200 1120 285 1240 315 1370 220 1490 285 1600 245V520H0Z"/>
+          <path fill="#e5e8dc" opacity=".78" d="m650 205 140-135 145 175-82-72-45 31-44-58-55 42-34-19-25 36Z"/>
+          <path fill="#cbd2c4" opacity=".8" d="m730 185 60-115 75 130-50-42-25 21-28-26-22 32Z"/>
+          <path fill="#71816f" opacity=".65" d="M0 435 160 375 270 400 440 325 565 355 730 275 870 325 1020 290 1165 355 1320 300 1460 355 1600 315V520H0Z"/>
+          <g fill="url(#heroForest)">
+            <path d="M0 520V420l-20 35h13l-25 39h20l-20 26Z"/>
+            <path d="M35 520V390l-25 42h17l-29 43h23l-26 45Z"/>
+            <path d="M82 520V430l-18 31h13l-22 34h17l-20 25Z"/>
+            <path d="M130 520V370l-28 48h19l-32 49h25l-30 43Z"/>
+            <path d="M190 520V410l-22 37h15l-25 39h19l-23 34Z"/>
+            <path d="M250 520V385l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M320 520V420l-20 34h14l-24 38h18l-22 31Z"/>
+            <path d="M390 520V390l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M470 520V425l-20 34h14l-24 38h18l-22 31Z"/>
+            <path d="M550 520V395l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M640 520V425l-20 34h14l-24 38h18l-22 31Z"/>
+            <path d="M720 520V385l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M810 520V415l-22 37h15l-25 39h19l-23 34Z"/>
+            <path d="M900 520V390l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M990 520V420l-20 34h14l-24 38h18l-22 31Z"/>
+            <path d="M1080 520V380l-28 48h19l-32 49h25l-30 43Z"/>
+            <path d="M1170 520V415l-22 37h15l-25 39h19l-23 34Z"/>
+            <path d="M1260 520V390l-27 46h18l-30 47h23l-28 42Z"/>
+            <path d="M1350 520V420l-20 34h14l-24 38h18l-22 31Z"/>
+            <path d="M1440 520V375l-28 48h19l-32 49h25l-30 43Z"/>
+            <path d="M1520 520V410l-22 37h15l-25 39h19l-23 34Z"/>
+            <path d="M1580 520V380l-28 48h19l-32 49h25l-30 43Z"/>
           </g>
         </svg>
       </div>
