@@ -98,10 +98,16 @@
       opacity: .13;
     }
 
-    .landscape-art svg {
+    .landscape-art svg,
+    .landscape-art img {
       width: 100%;
       height: auto;
       display: block;
+    }
+
+    .hero-landscape img {
+      object-fit: contain;
+      object-position: bottom center;
     }
 
     .hero-landscape {
@@ -1046,47 +1052,7 @@
     <!-- Hero -->
     <section class="hero" id="home">
       <div class="landscape-art hero-landscape" aria-hidden="true">
-        <svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="heroMountain" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#879486" stop-opacity=".68"/>
-              <stop offset="1" stop-color="#526653" stop-opacity=".82"/>
-            </linearGradient>
-            <linearGradient id="heroForest" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#536b55"/>
-              <stop offset="1" stop-color="#263b2d"/>
-            </linearGradient>
-          </defs>
-          <path fill="#a6afa0" opacity=".34" d="M0 390 170 285 290 330 475 210 600 275 790 105 930 250 1055 175 1230 300 1390 215 1600 330V520H0Z"/>
-          <path fill="url(#heroMountain)" d="M0 410 155 340 285 365 430 270 535 315 790 70 935 245 1015 200 1120 285 1240 315 1370 220 1490 285 1600 245V520H0Z"/>
-          <path fill="#e5e8dc" opacity=".78" d="m650 205 140-135 145 175-82-72-45 31-44-58-55 42-34-19-25 36Z"/>
-          <path fill="#cbd2c4" opacity=".8" d="m730 185 60-115 75 130-50-42-25 21-28-26-22 32Z"/>
-          <path fill="#71816f" opacity=".65" d="M0 435 160 375 270 400 440 325 565 355 730 275 870 325 1020 290 1165 355 1320 300 1460 355 1600 315V520H0Z"/>
-          <g fill="url(#heroForest)">
-            <path d="M0 520V420l-20 35h13l-25 39h20l-20 26Z"/>
-            <path d="M35 520V390l-25 42h17l-29 43h23l-26 45Z"/>
-            <path d="M82 520V430l-18 31h13l-22 34h17l-20 25Z"/>
-            <path d="M130 520V370l-28 48h19l-32 49h25l-30 43Z"/>
-            <path d="M190 520V410l-22 37h15l-25 39h19l-23 34Z"/>
-            <path d="M250 520V385l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M320 520V420l-20 34h14l-24 38h18l-22 31Z"/>
-            <path d="M390 520V390l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M470 520V425l-20 34h14l-24 38h18l-22 31Z"/>
-            <path d="M550 520V395l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M640 520V425l-20 34h14l-24 38h18l-22 31Z"/>
-            <path d="M720 520V385l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M810 520V415l-22 37h15l-25 39h19l-23 34Z"/>
-            <path d="M900 520V390l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M990 520V420l-20 34h14l-24 38h18l-22 31Z"/>
-            <path d="M1080 520V380l-28 48h19l-32 49h25l-30 43Z"/>
-            <path d="M1170 520V415l-22 37h15l-25 39h19l-23 34Z"/>
-            <path d="M1260 520V390l-27 46h18l-30 47h23l-28 42Z"/>
-            <path d="M1350 520V420l-20 34h14l-24 38h18l-22 31Z"/>
-            <path d="M1440 520V375l-28 48h19l-32 49h25l-30 43Z"/>
-            <path d="M1520 520V410l-22 37h15l-25 39h19l-23 34Z"/>
-            <path d="M1580 520V380l-28 48h19l-32 49h25l-30 43Z"/>
-          </g>
-        </svg>
+        <img src="IMG_7606.png" alt="" aria-hidden="true">
       </div>
 
       <div class="container hero-inner">
